@@ -1,0 +1,280 @@
+{
+  "name": "world-languages",
+  "title": "World languages and how endangered they are",
+  "description": "Every language Glottolog catalogues, about 7,700 spoken languages plus sign languages and pidgins, with family, location and endangerment. Half of the world's spoken languages are endangered and one in eight is already extinct.",
+  "keywords": [
+    "world languages",
+    "endangered languages",
+    "language families",
+    "glottolog",
+    "linguistic diversity",
+    "list of languages"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Hammarström, Forkel, Haspelmath and Bank, Glottolog 5.4 (Max Planck Institute for Evolutionary Anthropology).",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Glottolog 5.4 as CLDF (glottolog/glottolog-cldf, release v5.4)",
+      "path": "https://github.com/glottolog/glottolog-cldf"
+    },
+    {
+      "title": "Glottolog",
+      "path": "https://glottolog.org"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 400,
+    "gate": {
+      "resources": {
+        "languages": {
+          "minRows": 8000,
+          "key": "glottocode"
+        },
+        "families": {
+          "minRows": 200,
+          "key": "family"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/world-languages.csv",
+      "name": "languages",
+      "title": "Languages in Glottolog with family, category, endangerment and location",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "glottocode"
+        ],
+        "fields": [
+          {
+            "name": "glottocode",
+            "type": "string",
+            "description": "Glottolog identifier."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Language name."
+          },
+          {
+            "name": "family",
+            "type": "string",
+            "description": "Top-level family (Isolate for languages with no known relatives; non-genealogical groupings such as Sign Language, Pidgin, Bookkeeping appear as their own 'family')."
+          },
+          {
+            "name": "family_glottocode",
+            "type": "string",
+            "description": "Glottocode of the top-level family (empty for isolates)."
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Glottolog category: Spoken L1 Language, Sign Language, Pidgin, Mixed Language, Artificial Language, Speech Register, Unattested, Unclassifiable or Bookkeeping (entries kept for reference)."
+          },
+          {
+            "name": "endangerment",
+            "type": "string",
+            "description": "Agglomerated Endangerment Status (AES): not endangered, threatened, shifting, moribund, nearly extinct or extinct; empty if not assessed.",
+            "constraints": {
+              "enum": [
+                "not endangered",
+                "threatened",
+                "shifting",
+                "moribund",
+                "nearly extinct",
+                "extinct"
+              ]
+            }
+          },
+          {
+            "name": "macroarea",
+            "type": "string",
+            "description": "Glottolog macroarea (Africa, Eurasia, Papunesia, Australia, North America, South America); semicolon-separated where several, empty for one entry."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude of the language's centre."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude."
+          },
+          {
+            "name": "countries",
+            "type": "string",
+            "description": "Countries where spoken (ISO 3166-1 alpha-2 codes, semicolon-separated)."
+          },
+          {
+            "name": "iso639_3",
+            "type": "string",
+            "description": "ISO 639-3 code, where one exists."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/language-families.csv",
+      "name": "families",
+      "title": "Spoken languages per family by endangerment status",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "family"
+        ],
+        "fields": [
+          {
+            "name": "family",
+            "type": "string",
+            "description": "Top-level family (Isolate: all isolates together)."
+          },
+          {
+            "name": "family_glottocode",
+            "type": "string",
+            "description": "Glottocode of the family (empty for isolates)."
+          },
+          {
+            "name": "languages",
+            "type": "integer",
+            "description": "Spoken L1 languages in the family."
+          },
+          {
+            "name": "not_endangered",
+            "type": "integer",
+            "description": "Of those, not endangered."
+          },
+          {
+            "name": "threatened",
+            "type": "integer",
+            "description": "Of those, threatened."
+          },
+          {
+            "name": "shifting",
+            "type": "integer",
+            "description": "Of those, shifting."
+          },
+          {
+            "name": "moribund",
+            "type": "integer",
+            "description": "Of those, moribund."
+          },
+          {
+            "name": "nearly_extinct",
+            "type": "integer",
+            "description": "Of those, nearly extinct."
+          },
+          {
+            "name": "extinct",
+            "type": "integer",
+            "description": "Of those, extinct."
+          },
+          {
+            "name": "not_assessed",
+            "type": "integer",
+            "description": "Of those, with no endangerment status."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "endangerment",
+      "title": "Half of the world's spoken languages are endangered; one in eight is already extinct",
+      "description": "Spoken languages (L1) in Glottolog 5.4 by Agglomerated Endangerment Status: 2,620 not endangered, 4,082 threatened to nearly extinct, 972 extinct (of 7,674 assessed).",
+      "resources": [
+        "languages"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 240,
+        "transform": [
+          {
+            "filter": "datum.category === 'Spoken L1 Language' && datum.endangerment !== '' && datum.endangerment != null"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "groupby": [
+              "endangerment"
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4
+            },
+            "encoding": {
+              "text": {
+                "field": "n",
+                "type": "quantitative",
+                "format": ","
+              }
+            }
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "endangerment",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "not endangered",
+              "threatened",
+              "shifting",
+              "moribund",
+              "nearly extinct",
+              "extinct"
+            ]
+          },
+          "x": {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Spoken languages"
+          },
+          "tooltip": [
+            {
+              "field": "endangerment",
+              "title": "Status"
+            },
+            {
+              "field": "n",
+              "title": "Languages",
+              "format": ","
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

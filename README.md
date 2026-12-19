@@ -1,4 +1,4 @@
-Every language Glottolog catalogues, about 7,700 spoken languages plus sign languages and pidgins, with family, location and endangerment. Half of the world's spoken languages are endangered and one in eight is already extinct. From Glottolog 5.4 (Max Planck Institute for Evolutionary Anthropology), updated monthly with any new Glottolog release.
+Half of the world's spoken languages are endangered and one in eight is already extinct. Every language Glottolog catalogues, about 7,700 spoken languages plus sign languages and pidgins, with family, location and endangerment. From Glottolog 5.4 (Max Planck Institute for Evolutionary Anthropology), updated monthly with any new Glottolog release.
 
 ## What stands out
 
